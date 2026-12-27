@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#432B1D">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game-card" id="wrapper">
+        <header class="game-header">
+            <h1>Number Guessing</h1>
+        </header>
+
+        <section class="difficulty-panel" aria-labelledby="difficulty-title">
+            <div class="section-heading">
+                <div><span class="section-kicker">Choose your challenge</span><h2 id="difficulty-title">Difficulty</h2></div>
+                <span class="range-badge" id="rangeBadge">1–50</span>
+            </div>
+            <div class="difficulty-options" role="group" aria-label="Difficulty level">
+                <button class="difficulty-option active" type="button" data-level="easy" aria-pressed="true"><span class="level-name">Easy</span><span class="level-detail">1–50 · 10 tries</span></button>
+                <button class="difficulty-option" type="button" data-level="medium" aria-pressed="false"><span class="level-name">Medium</span><span class="level-detail">1–100 · 7 tries</span></button>
+                <button class="difficulty-option" type="button" data-level="hard" aria-pressed="false"><span class="level-name">Hard</span><span class="level-detail">1–200 · 5 tries</span></button>
+            </div>
+        </section>
+
+        <section class="play-panel" aria-label="Guess the number">
+            <form class="form" novalidate>
+                <label for="guessfield" id="guess">Your guess <span id="rangeHint">(1 to 50)</span></label>
+                <div class="input-row">
+                    <input type="number" id="guessfield" class="guessfield" inputmode="numeric" min="1" max="50" placeholder="Enter a number" autocomplete="off">
+                    <button id="subt" class="guessSubmit" type="submit">Make a guess <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+
+            <div class="attempts" aria-live="polite">
+                <div><span class="attempt-label">Attempts left:</span><strong class="lastResult">10</strong></div>
+            </div>
+
+            <div class="resultParas">
+                <p class="message info lowOrHigh" role="status" aria-live="polite">Make your first guess to get started.</p>
+                <div class="history-row"><span class="history-label">Previous guesses</span><span class="guesses">None yet</span></div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
